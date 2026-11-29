@@ -219,13 +219,13 @@
   <footer>Made by the Verdeyens</footer>
 </div>
 <script>
-  // Search: show only the games whose name, description or tags have every word typed.
+  // Search: show only the games whose name has every word typed (not the description or tags).
   const search = document.getElementById('search'), games = [...document.querySelectorAll('a.game')];
   search.addEventListener('input', () => {
     const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const g of games) {
-      const hit = words.every(w => g.textContent.toLowerCase().includes(w));
+      const hit = words.every(w => g.querySelector('h2').textContent.toLowerCase().includes(w));
       g.hidden = !hit; if (hit) shown++;
     }
     document.getElementById('none').hidden = shown > 0;
